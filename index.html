@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sapna ❤️</title>
+
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      font-family: Arial, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .card {
+      background: white;
+      width: 90%;
+      max-width: 420px;
+      padding: 30px;
+      border-radius: 25px;
+      text-align: center;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    }
+    h1 { color: #ff4b5c; }
+    h2 { margin: 20px 0; }
+    .buttons { margin-top: 25px; position: relative; height: 80px; }
+    button {
+      padding: 14px 26px;
+      font-size: 16px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+    }
+    .yes { background: #ff4b5c; color: white; }
+    .no { background: #e0e0e0; position: absolute; }
+    .hidden { display: none; }
+    .confetti {
+      position: fixed;
+      width: 8px;
+      height: 8px;
+      top: -10px;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      to { transform: translateY(110vh) rotate(360deg); }
+    }
+    .love-text {
+      margin-top: 20px;
+      font-size: 20px;
+      color: #ff4b5c;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<audio id="music" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card" id="card">
+  <h1>Hey Sapna ❤️</h1>
+  <p>Every smile of yours makes my heart skip a beat.</p>
+  <h2>Will you be my Valentine? 💕</h2>
+
+  <div class="buttons">
+    <button class="yes" onclick="sayYes()">YES 💖</button>
+    <button class="no" id="noBtn">NO 🙈</button>
+  </div>
+</div>
+
+<div class="card hidden" id="result">
+  <h1>YAY!!! 🎉💖</h1>
+  <p>Happy Valentine’s Day, Sapna ❤️</p>
+  <div class="love-text">Love you bandariya 🐒❤️</div>
+</div>
+
+<script>
+  const noBtn = document.getElementById("noBtn");
+  const music = document.getElementById("music");
+  const card = document.getElementById("card");
+  const result = document.getElementById("result");
+
+  // Play music on first interaction
+  document.body.addEventListener("click", () => {
+    music.play().catch(e => console.log("Audio play deferred"));
+  }, { once: true });
+
+  function moveNoButton() {
+    noBtn.style.left = Math.random() * 200 + "px";
+    noBtn.style.top = Math.random() * 50 + "px";
+  }
+
+  noBtn.addEventListener("mouseover", moveNoButton);
+  noBtn.addEventListener("touchstart", moveNoButton);
+
+  function sayYes() {
+    card.classList.add("hidden");
+    result.classList.remove("hidden");
+    for (let i = 0; i < 100; i++) {
+      const c = document.createElement("div");
+      c.className = "confetti";
+      c.style.left = Math.random() * window.innerWidth + "px";
+      c.style.background = `hsl(${Math.random()*360},100%,70%)`;
+      c.style.animationDuration = (Math.random()*3+2)+"s";
+      document.body.appendChild(c);
+    }
+  }
+</script>
+
+</body>
+</html>
